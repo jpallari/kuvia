@@ -1,6 +1,6 @@
 {
   "name": "kuvia",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Simple web image gallery generator",
   "main": "bin/kuvia.js",
   "bin": {
