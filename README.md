@@ -194,7 +194,7 @@ cd kuvia
 npm install
 ```
 
-The JS source code for the UI can be found from `src` directory.
+The JS source code for the UI can be found from the `web` directory.
 The main program can be found from the `bin` directory.
 The `resources` directory contains the stylesheets and HTML templates.
 
@@ -206,13 +206,22 @@ You can run the local Kuvia app from the `bin` directory to try your changes:
 
 ## Releasing
 
-To create a new release, run the following commands in the master branch:
+To create a new release, run the following commands in the `main` branch:
 
 ```bash
 npm version $VERSION
 git push
 git push --tags
+npm publish
 ```
+
+`npm version` updates `package.json`, commits the change, and creates a `v$VERSION` tag.
+Pushing the tag runs the release workflow in GitHub Actions.
+It checks and tests the code, and then creates a GitHub release with generated release notes, a zip package, and its SHA-256 checksum.
+`npm publish` publishes the package to npm.
+
+To build the release package locally, run `npm run build -- $VERSION`.
+The package is written to the `output` directory.
 
 ## License
 
