@@ -163,13 +163,13 @@ kuvia -o gallery.html -d images --no-min
 ## Docker
 
 Alternatively, you can run Kuvia directly using Docker.
-Kuvia's Docker images are hosted in [Gitlab](https://gitlab.com/lepovirta/kuvia/container_registry).
+Kuvia's Docker images are hosted in [GitHub Container Registry](https://github.com/jpallari/kuvia/pkgs/container/kuvia).
 Example:
 
 ```bash
 docker run --rm -it \
     -v $(pwd):/workspace \
-    registry.gitlab.com/lepovirta/kuvia \
+    ghcr.io/jpallari/kuvia \
     -d . -r -o index.html
 ```
 
@@ -216,8 +216,9 @@ npm publish
 ```
 
 `npm version` updates `package.json`, commits the change, and creates a `v$VERSION` tag.
-Pushing the tag runs the release workflow in GitHub Actions.
-It checks and tests the code, and then creates a GitHub release with generated release notes, a zip package, and its SHA-256 checksum.
+Pushing the tag runs the release workflows in GitHub Actions.
+The release workflow checks and tests the code, and then creates a GitHub release with generated release notes, a zip package, and its SHA-256 checksum.
+The Docker workflow builds the Docker image and publishes it to GitHub Container Registry.
 `npm publish` publishes the package to npm.
 
 To build the release package locally, run `npm run build -- $VERSION`.
