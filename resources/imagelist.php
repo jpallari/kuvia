@@ -14,7 +14,9 @@ function image_path() {
   $dir = htmlspecialchars($dir_raw);
   $dir_realpath = realpath($dir);
 
-  if (strpos($dir_realpath, $current_path) === 0)
+  if ($dir_realpath !== false &&
+      ($dir_realpath === $current_path ||
+       strpos($dir_realpath, $current_path . DIRECTORY_SEPARATOR) === 0))
     return $dir;
   else
     return ".";
