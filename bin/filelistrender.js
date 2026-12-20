@@ -9,7 +9,8 @@ const phpImageList = resources.resourcePath('imagelist.php');
  * @returns {string} The rendered JavaScript string literal
  */
 function renderString(s) {
-  return `"${s}"`;
+  // Escape < so the string cannot close the surrounding script tag.
+  return JSON.stringify(s).replace(/</g, '\\u003c');
 }
 
 /**
