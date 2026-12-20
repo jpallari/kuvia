@@ -62,8 +62,9 @@ function optionsToPatterns(options) {
 function canGlob(options) {
   return (
     (options.pattern && options.pattern.length > 0) ||
-    (options.dir && options.dir.length > 0)
-  ) || false;
+    (options.dir && options.dir.length > 0) ||
+    false
+  );
 }
 
 /**

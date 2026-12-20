@@ -34,7 +34,7 @@ const helpHeader = ['usage: kuvia [OPTIONS] [FILE ...]'].join('\n');
 /**
  * @typedef {Object} OptionInfo
  * @property {string} short - Short option name
- * @property {string} long - Long option name  
+ * @property {string} long - Long option name
  * @property {string} mod - Option modifier (flag, single, multi)
  */
 
@@ -228,7 +228,7 @@ function getOptions(args) {
     console.error(errorMessage);
     process.exit(1);
   }
-  if ((/** @type {{help?: boolean}} */ (options)).help) {
+  if (/** @type {{help?: boolean}} */ (options).help) {
     console.error(renderHelp());
     process.exit(1);
   }
