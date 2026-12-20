@@ -33,7 +33,7 @@ function format_filename($dir, $fname) {
     $fpath = $fname;
   else
     $fpath = join('/', array($dir, $fname));
-  echo "\"" . $fpath . "\"";
+  echo json_encode($fpath, JSON_INVALID_UTF8_SUBSTITUTE);
 }
 
 function print_directory_images($dir) {
