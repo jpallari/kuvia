@@ -1,0 +1,28 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build
+        uses: ./.github/actions/build
+        with:
+          version: 0.0.0
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build_output
+          path: |
+            ./output/*.txt
+            ./output/*.zip
+          retention-days: 7
