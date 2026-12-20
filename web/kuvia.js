@@ -254,8 +254,8 @@ class Display {
     this._elements.sidebar.classList.toggle('show');
   }
 
-  setImageInfoHtml(html) {
-    this._elements.imginfo.innerHTML = html;
+  setImageInfoText(text) {
+    this._elements.imginfo.textContent = text;
   }
 
   setImages(images) {
@@ -511,7 +511,7 @@ class Gallery {
     if (image && !noLocationUpdate) {
       this._display.setImageLocation(this._imageHashFunction(image));
     }
-    this._display.setImageInfoHtml(this._imageInfoText());
+    this._display.setImageInfoText(this._imageInfoText());
   }
 
   _updateImage(f, noLocationUpdate) {
