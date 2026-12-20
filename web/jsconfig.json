@@ -1,0 +1,7 @@
+{
+  "extends": "../jsconfig.json",
+  "compilerOptions": {
+    "noImplicitAny": false
+  },
+  "include": ["*.js"]
+}
