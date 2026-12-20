@@ -14,7 +14,8 @@
     "types:check": "tsc --project jsconfig.json && tsc --project web/jsconfig.json",
     "fix:all": "npm run format:fix && npm run lint:fix",
     "all:check": "npm run format:check && npm run lint:check && npm run types:check && npm run test",
-    "test": "jest --coverage"
+    "test": "jest --coverage",
+    "build": "./scripts/build-release.sh"
   },
   "dependencies": {
     "csso": "^5.0.5",
