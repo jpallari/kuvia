@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "csso": "^5.0.5",
-    "glob": "^14.0.6",
+    "glob": "^15.0.14",
     "terser": "^5.39.0"
   },
   "devDependencies": {
